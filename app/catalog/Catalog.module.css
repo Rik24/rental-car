@@ -1,0 +1,19 @@
+.main {
+  width: 1200px;
+  margin: 0 auto;
+  padding: 84px 0 104px;
+}
+
+.list {
+  transition: opacity 250ms ease;
+}
+
+.faded {
+  opacity: 0.11;
+  pointer-events: none;
+}
+
+.error {
+  margin-top: 48px;
+  text-align: center;
+}
