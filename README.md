@@ -4,6 +4,9 @@ RentalCar is the frontend of a car rental service. Users can browse the
 catalog, filter cars by brand, price and mileage, open a page with full details
 about a car and send a booking request.
 
+**Live demo:**
+[rental-car-chi-three.vercel.app](https://rental-car-chi-three.vercel.app/)
+
 ## Features
 
 - **Home page** with a hero banner and a link to the catalog.
