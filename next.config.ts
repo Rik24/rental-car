@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
   experimental: {
     agentUpgrade: false,
   },
+  images: {
+    remotePatterns: [{ protocol: 'https', hostname: 'ac.goit.global' }],
+  },
 };
 
 export default nextConfig;
