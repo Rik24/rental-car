@@ -12,7 +12,7 @@ export default function LoadMoreButton({
   return (
     <button
       type="button"
-      className={css.button}
+      className={`button button-outline ${css.button}`}
       onClick={onClick}
       disabled={disabled}
     >

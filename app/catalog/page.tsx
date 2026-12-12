@@ -4,6 +4,7 @@ import {
   HydrationBoundary,
   QueryClient,
 } from '@tanstack/react-query';
+import { fetchFilters } from '@/lib/api';
 import { carsQueryOptions } from '@/lib/carsQueryOptions';
 import { EMPTY_FILTERS } from '@/lib/constants';
 import CatalogClient from './Catalog.client';
@@ -19,7 +20,13 @@ export const revalidate = 3600;
 export default async function CatalogPage() {
   const queryClient = new QueryClient();
 
-  await queryClient.prefetchInfiniteQuery(carsQueryOptions(EMPTY_FILTERS));
+  await Promise.all([
+    queryClient.prefetchInfiniteQuery(carsQueryOptions(EMPTY_FILTERS)),
+    queryClient.prefetchQuery({
+      queryKey: ['filters'],
+      queryFn: fetchFilters,
+    }),
+  ]);
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>

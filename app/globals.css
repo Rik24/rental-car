@@ -8,6 +8,8 @@
   --color-gray: #8d929a;
   --color-light-blue: #00aad4;
   --color-dark-blue: #0095ba;
+  --color-error: #ec383b;
+  --color-error-light: #ffdfdf;
 }
 
 body {
@@ -68,6 +70,24 @@ button {
 .button:hover,
 .button:focus-visible {
   background-color: var(--color-dark-blue);
+}
+
+.button-outline {
+  width: 156px;
+  border: 1px solid var(--color-light-blue);
+  color: var(--color-main);
+  background-color: transparent;
+  transition: border-color 250ms ease;
+}
+
+.button-outline:hover,
+.button-outline:focus-visible {
+  border-color: var(--color-dark-blue);
+  background-color: transparent;
+}
+
+.button:disabled {
+  cursor: default;
 }
 
 .visually-hidden {

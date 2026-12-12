@@ -1,0 +1,80 @@
+.form {
+  display: grid;
+  grid-template-columns: 204px 196px 320px 156px;
+  align-items: end;
+  justify-content: center;
+  gap: 8px 16px;
+}
+
+.mileage {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: var(--color-gray);
+}
+
+.inputs {
+  display: flex;
+}
+
+.input {
+  width: 50%;
+  height: 44px;
+  padding: 12px 24px;
+  border: none;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--color-main);
+  background-color: var(--color-white);
+}
+
+.input:first-child {
+  border-right: 1px solid var(--color-gray-light);
+  border-radius: 12px 0 0 12px;
+}
+
+.input:last-child {
+  border-radius: 0 12px 12px 0;
+}
+
+.input::placeholder {
+  color: inherit;
+  opacity: 1;
+}
+
+.error {
+  grid-column: 3;
+  align-self: start;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: var(--color-error);
+}
+
+.clear {
+  grid-column: 4;
+  justify-self: center;
+  padding: 0;
+  border: none;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--color-gray);
+  background-color: transparent;
+  transition: color 250ms ease;
+}
+
+.clear:hover,
+.clear:focus-visible {
+  color: var(--color-main);
+}
