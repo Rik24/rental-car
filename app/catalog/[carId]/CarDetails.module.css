@@ -1,0 +1,16 @@
+.main {
+  display: grid;
+  grid-template-columns: 640px 528px;
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: 32px;
+  width: 1200px;
+  margin: 0 auto;
+  padding: 84px 0 104px;
+}
+
+.photo {
+  border-radius: 16px;
+  object-fit: cover;
+  background-color: var(--color-gray-light);
+}
