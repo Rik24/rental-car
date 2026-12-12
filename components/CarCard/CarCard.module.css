@@ -19,6 +19,16 @@
   object-fit: cover;
 }
 
+.imageWrapper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    rgb(18 20 23 / 50%) 2.5%,
+    rgb(18 20 23 / 0%) 41%
+  );
+}
+
 .heading {
   display: flex;
   justify-content: space-between;
