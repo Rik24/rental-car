@@ -1,36 +1,98 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# RentalCar
 
-## Getting Started
+RentalCar is the frontend of a car rental service. Users can browse the
+catalog, filter cars by brand, price and mileage, open a page with full details
+about a car and send a booking request.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Home page** with a hero banner and a link to the catalog.
+- **Catalog** with cards of available cars.
+- **Filters** by brand, maximum price and mileage range. Filtering is done on
+  the backend.
+- **Load More** pagination that keeps the active filters.
+- **Car page** with a photo, rental conditions, specifications and features. It
+  opens in a new tab.
+- **Booking form** with validation and a notification about the result.
+- **Loading, empty and error states** on all pages that request data.
+
+## Tech stack
+
+- [Next.js](https://nextjs.org) (App Router) and TypeScript
+- [TanStack Query](https://tanstack.com/query) for requests, caching and
+  infinite pagination
+- [Axios](https://axios-http.com) for HTTP requests
+- [Formik](https://formik.org) and [Yup](https://github.com/jquense/yup) for the
+  booking form and its validation
+- CSS Modules, React Icons and React Hot Toast
+
+## Getting started
+
+You need [Node.js](https://nodejs.org) 20.9 or newer.
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/Rik24/rental-car.git
+   cd rental-car
+   ```
+
+2. Install the dependencies:
+
+   ```bash
+   npm install
+   ```
+
+3. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+4. Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+No environment variables are needed: the backend is public.
+
+## Scripts
+
+| Command         | Description                           |
+| --------------- | ------------------------------------- |
+| `npm run dev`   | Starts the development server         |
+| `npm run build` | Creates an optimized production build |
+| `npm start`     | Runs the production build             |
+| `npm run lint`  | Checks the code with ESLint           |
+
+## How to use
+
+1. Click **View Catalog** on the home page.
+2. Choose a brand, a price or a mileage range and click **Search**. **Clear
+   filters** shows all cars again.
+3. Click **Load more** to see more cars.
+4. Click **Read more** on a card to open the car page in a new tab.
+5. Enter your name and email, add a comment if you like, and click **Send**.
+
+## Project structure
+
+```text
+app/         pages, layout, loading, error and 404 screens
+components/  reusable components with their CSS Modules
+lib/         API requests, query options and helpers
+types/       TypeScript types
+public/      images
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## API
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The app uses the
+[Car Rental API](https://car-rental-api.goit.study/api-docs/):
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Method and path                      | Purpose                     |
+| ------------------------------------ | --------------------------- |
+| `GET /cars`                          | Cars with filters and pages |
+| `GET /cars/filters`                  | Brands and price range      |
+| `GET /cars/:id`                      | Details of one car          |
+| `POST /cars/:carId/booking-requests` | New booking request         |
 
-## Learn More
+## Author
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Danylo Linhe** — [GitHub](https://github.com/Rik24)
