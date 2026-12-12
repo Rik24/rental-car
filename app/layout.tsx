@@ -19,6 +19,11 @@ export const metadata: Metadata = {
     template: '%s | RentalCar',
   },
   description: 'Reliable and budget-friendly car rentals for any journey',
+  openGraph: {
+    type: 'website',
+    siteName: 'RentalCar',
+    images: ['/hero.jpg'],
+  },
 };
 
 interface RootLayoutProps {
